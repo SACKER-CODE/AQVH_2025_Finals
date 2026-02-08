@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.glass {
+    background: rgba(26, 16, 35, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(140, 37, 244, 0.2);
+}
+
+.quantum-glow {
+    box-shadow: 0 0 15px rgba(140, 37, 244, 0.4);
+}
+
+.fiber-optic {
+    background: linear-gradient(90deg, #8c25f4 0%, #00f2ff 50%, #8c25f4 100%);
+    height: 2px;
+    position: relative;
+}
+
+.fiber-optic::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    filter: blur(4px);
+    background: inherit;
+    opacity: 0.6;
+}
+
+.polarization-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.polarization-icon::before {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.pol-v::before {
+    width: 2px;
+    height: 16px;
+}
+
+.pol-h::before {
+    width: 16px;
+    height: 2px;
+}
+
+.pol-d1::before {
+    width: 2px;
+    height: 16px;
+    transform: rotate(45deg);
+}
+
+.pol-d2::before {
+    width: 2px;
+    height: 16px;
+    transform: rotate(-45deg);
+}
+
+.pol-unknown::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
